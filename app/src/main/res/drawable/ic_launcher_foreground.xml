@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder launcher icon: the DronaAIm mark, inset into the adaptive icon safe zone.
+     Replace with the final icon from design when it is ready. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/logo_mark"
+    android:inset="30%" />

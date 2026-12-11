@@ -1,0 +1,50 @@
+# ---------- Gradle / Kotlin ----------
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# ---------- Android Studio / IntelliJ ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ---------- Build outputs ----------
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+/app/release/
+/app/debug/
+
+# ---------- Signing keys and secrets: never commit ----------
+*.keystore
+*.jks
+keystore.properties
+secrets.properties
+google-services.json
+*.env
+.env*
+
+# Keep the Gradle wrapper (needed to build)
+!/gradle/wrapper/gradle-wrapper.jar
+
+# ---------- Logs and OS files ----------
+*.log
+*.hprof
+.DS_Store
+Thumbs.db
+
+# ---------- AI tool folders ----------
+.ai-workspace/
+.claude/
+.codex/
+.gemini/
+.cursor/
+.windsurf/

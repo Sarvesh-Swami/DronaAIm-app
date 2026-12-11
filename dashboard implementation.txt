@@ -1,0 +1,33 @@
+1. The two average tiles (98.44 and 98.79): not confirmed
+What I tried: I averaged the 31 daily trend points myself and got 98.48 and 98.80. That's close to the prototype's numbers but not exact.
+Two things make me doubt that's the right formula:
+The web app's code never uses the trend endpoint's dronamAIMScore field. So the web portal probably gets these two numbers some other way, perhaps from another endpoint.
+insurer-stats gives 98.40 as the average score, which doesn't match 98.44 either.
+Why exact comparison is hard: the prototype's numbers were captured on 9 Dec for a different date range, so I can't check against them precisely anyway.
+How to settle it: open the web portal's Insurer Dashboard with DevTools' Network tab open and see which request returns those two numbers. Or ask the backend team for the formula. Either is a 5-minute check.
+
+
+
+--------------------------------------------------
+
+
+
+2. Portfolio "Risk" column and chips: fairly confident
+The rule: the API's own docs, for the riskClass filter on fleetList, say risk is based on events per mile:
+
+under 0.05 → LOW
+up to 0.15 → MEDIUM
+above 0.15 → HIGH
+It fits the data:
+
+Fleet	Events per mile	Risk
+Iceland Transport	0.0572	MEDIUM in the prototype; the rule gives MEDIUM
+Manolos Trucking	0.0499	LOW in the prototype; the rule gives LOW
+Only the label would be worked out in the app. The chips can filter on the server, using riskClass.
+
+What's left to confirm: exactly what happens at 0.05 and 0.15, and whether the web portal uses this same rule to display risk.
+
+
+--------------------------------------------------
+
+
